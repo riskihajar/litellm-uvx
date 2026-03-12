@@ -1,0 +1,16 @@
+services:
+  litellm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: litellm-uvx:latest
+    container_name: litellm-uvx
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./litellm_config.yaml:/app/config.yaml
+    command:
+      - "--config"
+      - "/app/config.yaml"
+      - "--detailed_debug"
+    restart: unless-stopped
